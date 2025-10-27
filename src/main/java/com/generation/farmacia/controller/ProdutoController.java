@@ -1,5 +1,6 @@
 package com.generation.farmacia.controller;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,6 +49,18 @@ public class ProdutoController {
 	public ResponseEntity<List<Produto>> getByTitulo(@PathVariable String nome){
 		return ResponseEntity.ok(produtoRepository.findAllByNomeContainingIgnoreCase(nome));
 	}	
+	
+	@GetMapping("/precoAbaixoDe/{preco}")
+	public ResponseEntity<List<Produto>> getAllByPrecoLess(@PathVariable BigDecimal preco){
+	
+		return ResponseEntity.ok(produtoRepository.findByPrecoLessThanEqualOrderByPrecoDesc(preco));
+	}
+	
+	@GetMapping("/precoAcimaDe/{preco}")
+	public ResponseEntity<List<Produto>> getAllByPrecoGreater(@PathVariable BigDecimal preco){
+	
+		return ResponseEntity.ok(produtoRepository.findByPrecoGreaterThanEqualOrderByPrecoAsc(preco));
+	}
 	
 	@PostMapping
 	public ResponseEntity<Produto> postProduto(@Valid @RequestBody Produto produto){
